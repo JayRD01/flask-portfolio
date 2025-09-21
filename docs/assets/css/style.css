@@ -1,0 +1,111 @@
+/* === Base layout === */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #0e1726;
+  color: #e6eefc;
+  font: 16px/1.5 system-ui, -apple-system, Segoe UI, Inter, Roboto, Arial, sans-serif;
+  padding: 24px;
+}
+
+/* === Card container === */
+.card {
+  width: min(720px, 100%);
+  background: #111a2b;
+  border: 1px solid #ffffff10;
+  border-radius: 14px;
+  box-shadow: 0 18px 44px #0007;
+  padding: 24px;
+  text-align: center;
+}
+
+/* ===========================
+   Hero (square with extended edges + micro-zoom)
+   =========================== */
+.hero {
+  /* Set the image in HTML with: style="--hero-src: url('assets/img/card.jpg')" */
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin: 16px auto 18px;  /* centered block */
+  width: clamp(260px, 45vw, 320px);
+  height: clamp(320px, 45vw, 420px); /* grows within bounds */
+
+  /*
+  width: 320px;
+  height: 320px;           /* square frame */
+
+  border-radius: 12px;
+  overflow: hidden;        /* clip the blur */
+  border: 1px solid #ffffff1a;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* Blurred background clone to extend edge colors */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: center/cover no-repeat var(--hero-src);
+  filter: blur(24px) saturate(1.05) brightness(0.95);
+  transform: scale(1.1);   /* hides filter edges */
+}
+
+/* Foreground image: show full image + subtle zoom to hide inner dark borders */
+.hero img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;     /* keep the full image visible */
+  transform: scale(1.04);  /* micro-zoom: adjust 1.02–1.08 to taste */
+  transform-origin: center;
+  display: block;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .hero { width: 260px; height: 260px; }
+}
+
+/* ===========================
+   Buttons: wide, equal size
+   =========================== */
+
+/* Optional container if you wrap links in <div class="links"> */
+.links {
+  display: grid;
+  gap: 12px;
+  justify-items: center;       /* center the fixed-width buttons */
+  margin-top: 12px;
+}
+
+/* Button styling */
+.btn {
+  display: block;              /* one per row */
+  width: min(360px, 100%);     /* equal width on all buttons */
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #2d6cdf, #1c4fb3);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  border: 1px solid transparent;
+  box-shadow: 0 6px 20px rgba(45, 108, 223, 0.35);
+  transition: transform 0.08s ease, filter 0.2s ease;
+  text-align: center;
+}
+
+/* Hover/active/focus states */
+.btn:hover { transform: translateY(-1px); filter: saturate(1.05); }
+.btn:active { transform: translateY(0) scale(0.995); }
+
+/* Focus ring for accessibility */
+.btn:focus,
+.btn-check:focus + .btn {
+  outline: none;
+  box-shadow: 0 0 0 0.25rem rgba(45, 108, 223, 0.35);
+}

@@ -1,0 +1,8 @@
+# Core
+Flask>=3.0,<4
+
+# (Optional) Load environment variables from a .env file during development
+python-dotenv>=1.0,<2
+
+# (Optional) Production WSGI server (Linux/containers)
+gunicorn>=21.2,<22
